@@ -77,6 +77,8 @@ public class Game implements IGame {
       if (players.get(currentPlayer).position - 1 == 2) return "Sports";
       if (players.get(currentPlayer).position - 1 == 6) return "Sports";
       if (players.get(currentPlayer).position - 1 == 10) return "Sports";
+      if (players.get(currentPlayer).position - 1 == 3) return "Geography";
+      if (players.get(currentPlayer).position - 1 == 7) return "Geography";
       return "Rock";
    }
 
@@ -151,6 +153,7 @@ class QuestionDeck {
     private final LinkedList<String> scienceQuestions = new LinkedList<>();
     private final LinkedList<String> sportsQuestions = new LinkedList<>();
     private final LinkedList<String> rockQuestions = new LinkedList<>();
+    private final LinkedList<String> geographyQuestions = new LinkedList<>();
 
     QuestionDeck() {
         for (int i = 0; i < 50; i++) {
@@ -158,6 +161,7 @@ class QuestionDeck {
             scienceQuestions.addLast(("Science Question " + i));
             sportsQuestions.addLast(("Sports Question " + i));
             rockQuestions.addLast("Rock Question " + i);
+            geographyQuestions.addLast("Geography Question " + i);
         }
     }
 
@@ -168,6 +172,8 @@ class QuestionDeck {
             System.out.println(scienceQuestions.removeFirst());
         if (category.equals("Sports"))
             System.out.println(sportsQuestions.removeFirst());
+        if (category.equals("Geography"))
+            System.out.println(geographyQuestions.removeFirst());
         if (category.equals("Rock"))
             System.out.println(rockQuestions.removeFirst());
     }

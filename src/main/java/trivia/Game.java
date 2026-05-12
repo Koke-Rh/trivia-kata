@@ -7,9 +7,6 @@ import java.util.LinkedList;
 public class Game implements IGame {
    private static final int BOARD_SIZE = 12;
    ArrayList<Player> players = new ArrayList<>();
-   int[] positions = new int[6];
-   int[] coins = new int[6];
-   boolean[] inPenaltyBox = new boolean[6];
 
    LinkedList popQuestions = new LinkedList();
    LinkedList scienceQuestions = new LinkedList();
@@ -37,9 +34,6 @@ public class Game implements IGame {
    }
 
    public boolean add(String playerName) {
-      positions[howManyPlayers()] = 1;
-      coins[howManyPlayers()] = 0;
-      inPenaltyBox[howManyPlayers()] = false;
       players.add(new Player(playerName));
 
       System.out.println(playerName + " was added");
@@ -55,17 +49,17 @@ public class Game implements IGame {
       System.out.println(players.get(currentPlayer).name + " is the current player");
       System.out.println("They have rolled a " + roll);
 
-      if (inPenaltyBox[currentPlayer]) {
+      if (players.get(currentPlayer).inPenaltyBox) {
          if (roll % 2 != 0) {
             isGettingOutOfPenaltyBox = true;
 
             System.out.println(players.get(currentPlayer).name + " is getting out of the penalty box");
-            positions[currentPlayer] = positions[currentPlayer] + roll;
-            if (positions[currentPlayer] > BOARD_SIZE) positions[currentPlayer] = positions[currentPlayer] - 12;
+            players.get(currentPlayer).position = players.get(currentPlayer).position + roll;
+            if (players.get(currentPlayer).position > BOARD_SIZE) players.get(currentPlayer).position = players.get(currentPlayer).position - 12;
 
             System.out.println(players.get(currentPlayer).name
                                + "'s new location is "
-                               + positions[currentPlayer]);
+                               + players.get(currentPlayer).position);
             System.out.println("The category is " + currentCategory());
             askQuestion();
          } else {
@@ -75,12 +69,12 @@ public class Game implements IGame {
 
       } else {
 
-         positions[currentPlayer] = positions[currentPlayer] + roll;
-         if (positions[currentPlayer] > 12) positions[currentPlayer] = positions[currentPlayer] - 12;
+         players.get(currentPlayer).position = players.get(currentPlayer).position + roll;
+         if (players.get(currentPlayer).position > 12) players.get(currentPlayer).position = players.get(currentPlayer).position - 12;
 
          System.out.println(players.get(currentPlayer).name
                             + "'s new location is "
-                            + positions[currentPlayer]);
+                            + players.get(currentPlayer).position);
          System.out.println("The category is " + currentCategory());
          askQuestion();
       }
@@ -100,26 +94,26 @@ public class Game implements IGame {
 
 
    private String currentCategory() {
-      if (positions[currentPlayer] - 1 == 0) return "Pop";
-      if (positions[currentPlayer] - 1 == 4) return "Pop";
-      if (positions[currentPlayer] - 1 == 8) return "Pop";
-      if (positions[currentPlayer] - 1 == 1) return "Science";
-      if (positions[currentPlayer] - 1 == 5) return "Science";
-      if (positions[currentPlayer] - 1 == 9) return "Science";
-      if (positions[currentPlayer] - 1 == 2) return "Sports";
-      if (positions[currentPlayer] - 1 == 6) return "Sports";
-      if (positions[currentPlayer] - 1 == 10) return "Sports";
+      if (players.get(currentPlayer).position - 1 == 0) return "Pop";
+      if (players.get(currentPlayer).position - 1 == 4) return "Pop";
+      if (players.get(currentPlayer).position - 1 == 8) return "Pop";
+      if (players.get(currentPlayer).position - 1 == 1) return "Science";
+      if (players.get(currentPlayer).position - 1 == 5) return "Science";
+      if (players.get(currentPlayer).position - 1 == 9) return "Science";
+      if (players.get(currentPlayer).position - 1 == 2) return "Sports";
+      if (players.get(currentPlayer).position - 1 == 6) return "Sports";
+      if (players.get(currentPlayer).position - 1 == 10) return "Sports";
       return "Rock";
    }
 
    public boolean handleCorrectAnswer() {
-      if (inPenaltyBox[currentPlayer]) {
+      if (players.get(currentPlayer).inPenaltyBox) {
          if (isGettingOutOfPenaltyBox) {
             System.out.println("Answer was correct!!!!");
-            coins[currentPlayer]++;
+            players.get(currentPlayer).coins++;
             System.out.println(players.get(currentPlayer).name
                                + " now has "
-                               + coins[currentPlayer]
+                               + players.get(currentPlayer).coins
                                + " Gold Coins.");
 
             boolean winner = isNotAWinner();
@@ -137,10 +131,10 @@ public class Game implements IGame {
       } else {
 
          System.out.println("Answer was corrent!!!!");
-         coins[currentPlayer]++;
+         players.get(currentPlayer).coins++;
          System.out.println(players.get(currentPlayer).name
                             + " now has "
-                            + coins[currentPlayer]
+                            + players.get(currentPlayer).coins
                             + " Gold Coins.");
 
          boolean winner = isNotAWinner();
@@ -154,7 +148,7 @@ public class Game implements IGame {
    public boolean wrongAnswer() {
       System.out.println("Question was incorrectly answered");
       System.out.println(players.get(currentPlayer).name + " was sent to the penalty box");
-      inPenaltyBox[currentPlayer] = true;
+      players.get(currentPlayer).inPenaltyBox = true;
 
       currentPlayer++;
       if (currentPlayer == players.size()) currentPlayer = 0;
@@ -163,12 +157,15 @@ public class Game implements IGame {
 
 
    private boolean isNotAWinner() {
-      return !(coins[currentPlayer] == 6);
+      return !(players.get(currentPlayer).coins == 6);
    }
 }
 
 class Player {
     final String name;
+    int position = 1;
+    int coins = 0;
+    boolean inPenaltyBox = false;
 
     Player(String name) {
         this.name = name;

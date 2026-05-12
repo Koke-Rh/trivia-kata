@@ -121,7 +121,7 @@ public class Game implements IGame {
                                + coins[currentPlayer]
                                + " Gold Coins.");
 
-            boolean winner = didPlayerWin();
+            boolean winner = isNotAWinner();
             currentPlayer++;
             if (currentPlayer == players.size()) currentPlayer = 0;
 
@@ -142,7 +142,7 @@ public class Game implements IGame {
                             + coins[currentPlayer]
                             + " Gold Coins.");
 
-         boolean winner = didPlayerWin();
+         boolean winner = isNotAWinner();
          currentPlayer++;
          if (currentPlayer == players.size()) currentPlayer = 0;
 
@@ -161,7 +161,7 @@ public class Game implements IGame {
    }
 
 
-   private boolean didPlayerWin() {
+   private boolean isNotAWinner() {
       return !(coins[currentPlayer] == 6);
    }
 }

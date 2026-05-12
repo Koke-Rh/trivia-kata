@@ -7,26 +7,12 @@ import java.util.LinkedList;
 public class Game implements IGame {
    private static final int BOARD_SIZE = 12;
    ArrayList<Player> players = new ArrayList<>();
-
-   LinkedList popQuestions = new LinkedList();
-   LinkedList scienceQuestions = new LinkedList();
-   LinkedList sportsQuestions = new LinkedList();
-   LinkedList rockQuestions = new LinkedList();
+   QuestionDeck deck = new QuestionDeck();
 
    int currentPlayer = 0;
    boolean isGettingOutOfPenaltyBox;
 
    public Game() {
-      for (int i = 0; i < 50; i++) {
-         popQuestions.addLast("Pop Question " + i);
-         scienceQuestions.addLast(("Science Question " + i));
-         sportsQuestions.addLast(("Sports Question " + i));
-         rockQuestions.addLast(createRockQuestion(i));
-      }
-   }
-
-   public String createRockQuestion(int index) {
-      return "Rock Question " + index;
    }
 
    public boolean isPlayable() {
@@ -61,7 +47,7 @@ public class Game implements IGame {
                                + "'s new location is "
                                + players.get(currentPlayer).position);
             System.out.println("The category is " + currentCategory());
-            askQuestion();
+            deck.askQuestion(currentCategory());
          } else {
             System.out.println(players.get(currentPlayer).name + " is not getting out of the penalty box");
             isGettingOutOfPenaltyBox = false;
@@ -76,22 +62,10 @@ public class Game implements IGame {
                             + "'s new location is "
                             + players.get(currentPlayer).position);
          System.out.println("The category is " + currentCategory());
-         askQuestion();
+         deck.askQuestion(currentCategory());
       }
 
    }
-
-   private void askQuestion() {
-      if (currentCategory() == "Pop")
-         System.out.println(popQuestions.removeFirst());
-      if (currentCategory() == "Science")
-         System.out.println(scienceQuestions.removeFirst());
-      if (currentCategory() == "Sports")
-         System.out.println(sportsQuestions.removeFirst());
-      if (currentCategory() == "Rock")
-         System.out.println(rockQuestions.removeFirst());
-   }
-
 
    private String currentCategory() {
       if (players.get(currentPlayer).position - 1 == 0) return "Pop";
@@ -168,5 +142,32 @@ class Player {
 
     Player(String name) {
         this.name = name;
+    }
+}
+
+class QuestionDeck {
+    private final LinkedList<String> popQuestions = new LinkedList<>();
+    private final LinkedList<String> scienceQuestions = new LinkedList<>();
+    private final LinkedList<String> sportsQuestions = new LinkedList<>();
+    private final LinkedList<String> rockQuestions = new LinkedList<>();
+
+    QuestionDeck() {
+        for (int i = 0; i < 50; i++) {
+            popQuestions.addLast("Pop Question " + i);
+            scienceQuestions.addLast(("Science Question " + i));
+            sportsQuestions.addLast(("Sports Question " + i));
+            rockQuestions.addLast("Rock Question " + i);
+        }
+    }
+
+    public void askQuestion(String category) {
+        if (category.equals("Pop"))
+            System.out.println(popQuestions.removeFirst());
+        if (category.equals("Science"))
+            System.out.println(scienceQuestions.removeFirst());
+        if (category.equals("Sports"))
+            System.out.println(sportsQuestions.removeFirst());
+        if (category.equals("Rock"))
+            System.out.println(rockQuestions.removeFirst());
     }
 }

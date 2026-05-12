@@ -3,7 +3,6 @@ package trivia;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-
 // TODO refactor me
 public class GameOld implements IGame {
    ArrayList players = new ArrayList();
@@ -116,6 +115,7 @@ public class GameOld implements IGame {
       if (inPenaltyBox[currentPlayer]) {
          if (isGettingOutOfPenaltyBox) {
             System.out.println("Answer was correct!!!!");
+            inPenaltyBox[currentPlayer] = false;
             purses[currentPlayer]++;
             System.out.println(players.get(currentPlayer)
                                + " now has "
